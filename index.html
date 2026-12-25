@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit with Arsalan</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><h1>Fit with Arsalan</h1><p>Arsalan Yousuf, fitness trainer in Islamabad and Rawalpindi. Strength, mobility and conditioning. Instagram: <a href="https://www.instagram.com/fitwitharsalan/" id="instagram-link" rel="noopener">@fitwitharsalan</a>.</p></header>
+<main>
+<section id="services" aria-labelledby="services-heading">
+  <h2 id="services-heading">Services</h2>
+  <ul id="services-list"></ul>
+  <p id="pricing-note">Prices are not listed on this page. Ask Arsalan directly on Instagram.</p>
+</section>
+<section id="sessions" aria-labelledby="sessions-heading">
+  <h2 id="sessions-heading">Sample sessions (demo)</h2>
+  <p>These are demo placeholders with no dates. They are not real availability.</p>
+  <ul id="sessions-list"></ul>
+</section>
+<section id="booking" aria-labelledby="booking-heading">
+  <h2 id="booking-heading">Demo request form</h2>
+  <p>This is a demo. The request stays in this browser and is not sent to the trainer. Nothing is booked. To contact Arsalan, use Instagram.</p>
+  <form id="request-form" novalidate>
+    <label for="session-select">Session</label>
+    <select id="session-select" name="session"></select>
+    <label for="request-name">Your name</label>
+    <input id="request-name" name="name" type="text" maxlength="80" autocomplete="name">
+    <label for="request-email">Your email</label>
+    <input id="request-email" name="email" type="text" maxlength="120" autocomplete="email">
+    <button type="submit" id="request-submit">Record demo request</button>
+    <p id="request-error" role="alert" hidden></p>
+  </form>
+  <div id="request-result" role="status" hidden></div>
+</section>
+<!--
+  Assistant mount. Put this section where visitors expect help, for example below the
+  main content or beside the cart. Keep the ids: site.js uses #assistant-status and
+  #agent-app, and the runtime fills the data-ns-slot elements.
+  Also add <script type="module" src="site.js"></script> to the page head. If the page
+  script exports its page object for site.js and the actions module, load it with
+  type="module" too.
+-->
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the Fit with Arsalan assistant</h2>
+  <p>Ask about services, or record a demo request. For post-workout food, the assistant can ask a partner, <a href="https://pizza.wwaw.org/" id="partner-link" rel="noopener">Little Oven Pizza</a>, after you agree.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistantâ€¦ If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
+

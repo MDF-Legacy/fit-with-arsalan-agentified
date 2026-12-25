@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "trainer_studio"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

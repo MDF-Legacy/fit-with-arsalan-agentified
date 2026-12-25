@@ -1,0 +1,68 @@
+{
+  "brand": "Fit with Arsalan Assistant",
+  "networks": [
+    {
+      "name": "trainer_studio",
+      "front_man": "trainer_assistant",
+      "hocon": "./trainer_studio.network.json",
+      "description": "Ask about Arsalan Yousuf's fitness services, or ask a partner about post-workout food.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What services do you offer?",
+        "What should I eat after a strength workout? Can you ask the pizza place for a post-workout meal?",
+        "Where can I follow Arsalan?",
+        "How much does a session cost?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["https://pizza.wwaw.org"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls the partner sites in allowed_peers after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trainer_studio",
+    "front_man": "trainer_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trainer_studio",
+        "front_man": "trainer_assistant",
+        "aliases": ["trainer_studio", "trainer_assistant"],
+        "url": "trainer_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_site_state", "request_booking"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trainer_studio",
+      "front_man": "trainer_assistant",
+      "aliases": [
+        "trainer_studio",
+        "trainer_assistant"
+      ],
+      "url": "trainer_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
